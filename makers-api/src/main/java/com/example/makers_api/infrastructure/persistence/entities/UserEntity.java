@@ -1,5 +1,6 @@
 package com.example.makers_api.infrastructure.persistence.entities;
 
+import com.example.makers_api.domain.model.Role;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -22,6 +23,6 @@ public class UserEntity {
     private String password;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private String role;
+    @Column(nullable = false, length = 20)
+    private Role role;
 }

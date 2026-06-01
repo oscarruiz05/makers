@@ -1,9 +1,12 @@
 package com.example.makers_api.domain.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 public record User(
         Long id,
+        String name,
         String email,
-        String password,
+        @JsonIgnore String password,
         Role role
 ) {
 }

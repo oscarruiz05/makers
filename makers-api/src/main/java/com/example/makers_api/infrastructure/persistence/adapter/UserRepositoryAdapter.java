@@ -1,6 +1,5 @@
 package com.example.makers_api.infrastructure.persistence.adapter;
 
-import com.example.makers_api.domain.model.Role;
 import com.example.makers_api.domain.model.User;
 import com.example.makers_api.domain.port.UserRepositoryPort;
 import com.example.makers_api.infrastructure.persistence.entities.UserEntity;
@@ -9,6 +8,7 @@ import com.example.makers_api.infrastructure.persistence.repositories.UserJpaRep
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Optional;
 
 @Component
@@ -22,6 +22,11 @@ public class UserRepositoryAdapter implements UserRepositoryPort {
     public Optional<User> findByEmail(String email) {
         UserEntity user = userJpaRepository.findByEmail(email).orElse(null);
         return Optional.ofNullable(this.userMapper.toDomain(user));
+    }
+
+    @Override
+    public List<User> findAll() {
+        return this.userMapper.toDomainList(this.userJpaRepository.findAll());
     }
 
     @Override
